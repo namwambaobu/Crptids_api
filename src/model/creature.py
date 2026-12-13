@@ -1,5 +1,8 @@
 from sqlalchemy import Column, Integer, String, Text
+from sqlalchemy.orm import relationship
+
 from src.database.connection import Base
+from src.model.relationship import creature_explorers
 
 
 class Creature(Base):
@@ -11,3 +14,7 @@ class Creature(Base):
     area = Column(String, nullable=False)
     description = Column(Text, nullable=False)
     aka = Column(String, nullable=False)
+
+    explorers = relationship(
+        "Explorer", secondary=creature_explorers, back_populates="creatures"
+    )

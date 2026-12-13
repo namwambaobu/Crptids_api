@@ -1,4 +1,6 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
+
+from src.schema.relationships import ExplorerSummary
 
 
 class CreatureBase(BaseModel):
@@ -13,12 +15,8 @@ class CreatureCreate(CreatureBase):
     pass
 
 
-class CreatureUpdate(BaseModel):
-    name: str
-    country: str
-    area: str
-    description: str
-    aka: str
+class CreatureUpdate(CreatureBase):
+    pass
 
 
 class CreaturePatch(BaseModel):
@@ -31,5 +29,6 @@ class CreaturePatch(BaseModel):
 
 class CreatureResponse(CreatureBase):
     id: int
+    explorers: list[ExplorerSummary] = Field(default_factory=list)
 
     model_config = ConfigDict(from_attributes=True)
