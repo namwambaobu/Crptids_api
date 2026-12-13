@@ -1,11 +1,8 @@
-from src.schema.creature import CreatureResponse, CreatureCreate
-from src.fake.creature import _creatures
+from src.schema.creature import CreatureCreate
 from sqlalchemy.orm import Session
 from src.model.creature import Creature
-
-
-def get_all() -> list[CreatureResponse]:
-    return _creatures
+from fastapi import HTTPException
+from src.exceptions import CreatureNotFoundError
 
 
 def get_all_creatures(db: Session):
@@ -29,15 +26,14 @@ def create_creature(db: Session, creature: CreatureCreate):
 def delete_creature(db: Session, creature_id: int):
     creature = get_creature_by_id(db, creature_id)
 
-    if creature:
-        db.delete(creature)
-        db.commit()
+    if not creature:
+        raise HTTPException(
+            status_code=404, detail=f"Creature with ID {creature_id} not found"
+        )
 
-    return creature
+    db.delete(creature)
+    db.commit()
 
-
-def replace(creature: CreatureCreate) -> CreatureCreate:
-    """Completely replace a creature"""
     return creature
 
 
@@ -45,7 +41,7 @@ def update_creature(db: Session, creature_id: int, creature_data):
     creature = get_creature_by_id(db, creature_id)
 
     if not creature:
-        return None
+        raise CreatureNotFoundError(f"Creature with ID {creature_id} not found")
 
     for key, value in creature_data.model_dump().items():
         setattr(creature, key, value)
@@ -71,8 +67,3 @@ def patch_creature(db: Session, creature_id: int, creature_data):
     db.refresh(creature)
 
     return creature
-
-
-def delete(name: str):
-    """Delete a creature; return None if it existed"""
-    return None
