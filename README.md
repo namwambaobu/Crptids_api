@@ -72,25 +72,24 @@ pip install fastapi uvicorn sqlalchemy
 
 2. Database Configuration
 
-The project uses SQLite with SQLAlchemy.
+The application uses SQLite as its relational database and SQLAlchemy as its ORM.
 
 The database connection is configured in:
 
 src/database/connection.py
 
-Responsibilities:
+This file is responsible for:
 
-Create the SQLite engine.
-Configure database sessions.
-Define the SQLAlchemy declarative base.
-Provide a database dependency using get_db().
+Creating the SQLite engine.
+Configuring database sessions.
+Defining the SQLAlchemy declarative base.
+Providing a database dependency using get_db().
 
-SQLite database file:
+The database file is:
 
-text
 cryptids.db
 
-The database is stored in the project root directory.
+It is stored in the project root directory.
 
 3. Database Models
 
@@ -119,11 +118,7 @@ Fields:
 id
 name
 country
-description
-
-Both models inherit from the shared SQLAlchemy Base class.
-
-4. Pydantic Schemas
+description 4. Pydantic Schemas
 
 Located in src/schema/.
 
@@ -161,7 +156,7 @@ Services use SQLAlchemy sessions to interact with SQLite.
 
 Located in src/web/.
 
-Routers expose the service functionality through HTTP endpoints.
+Routers expose service functionality through HTTP endpoints.
 
 Each router handles its respective resource:
 
@@ -172,7 +167,7 @@ Database sessions are injected using FastAPI's Depends(get_db).
 
 7. Database Initialization
 
-Database tables are created using SQLAlchemy's metadata.
+Database tables are created using SQLAlchemy metadata.
 
 The initialization script is located at:
 
@@ -219,35 +214,26 @@ uvicorn main:app --reload
 
 The API will be available at:
 
-text
 http://127.0.0.1:8000
 
 10. API Documentation
 
 FastAPI automatically generates interactive API documentation.
 
-Swagger UI:
-
-http://127.0.0.1:8000/docs
-
-ReDoc:
-
-http://127.0.0.1:8000/redoc
-
-11. Available Endpoints
-    Creatures
-    Method Endpoint Description
-    GET /creatures/ Retrieve all creatures
-    GET /creatures/{creature_id} Retrieve a creature by ID
-    POST /creatures/ Create a new creature
-    DELETE /creatures/{creature_id} Delete a creature
-    Explorers
-    Method Endpoint Description
-    GET /explorers/ Retrieve all explorers
-    GET /explorers/{explorer_id} Retrieve an explorer by ID
-    POST /explorers/ Create a new explorer
-    DELETE /explorers/{explorer_id} Delete an explorer
-12. Architecture Overview
+Swagger UI: http://127.0.0.1:8000/docs
+ReDoc: http://127.0.0.1:8000/redoc 11. Available Endpoints
+Creatures
+Method Endpoint Description
+GET /creatures/ Retrieve all creatures
+GET /creatures/{creature_id} Retrieve a creature by ID
+POST /creatures/ Create a new creature
+DELETE /creatures/{creature_id} Delete a creature
+Explorers
+Method Endpoint Description
+GET /explorers/ Retrieve all explorers
+GET /explorers/{explorer_id} Retrieve an explorer by ID
+POST /explorers/ Create a new explorer
+DELETE /explorers/{explorer_id} Delete an explorer 12. Architecture Overview
 
 The application follows a layered architecture:
 
@@ -269,16 +255,13 @@ SQLAlchemy Models
 v
 SQLite
 
-Each layer has a distinct responsibility:
-
 Layer Responsibility
 Web Handles HTTP requests and responses
 Schema Validates and serializes data
 Services Handles database operations
 Model Defines database tables
 Database Manages connections and sessions
-Main Initializes the application and registers routers
-Future Improvements
+Main Initializes the application and registers routers 13. Future Improvements
 Implement PUT and PATCH endpoints.
 Add relationships between creatures and explorers.
 Add pagination and filtering.
