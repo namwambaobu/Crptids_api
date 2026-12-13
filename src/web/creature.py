@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from src.schema.creature import (
@@ -10,6 +10,11 @@ from src.schema.creature import (
 
 from src.database.connection import get_db
 import src.service.creature as creature_service
+
+import logging
+
+
+logger = logging.getLogger(__name__)
 
 
 router = APIRouter(prefix="/creature", tags=["Creatures"])
@@ -27,7 +32,17 @@ def get_creatures(db: Session = Depends(get_db)):
 
 @router.get("/{creature_id}", response_model=CreatureResponse)
 def get_creature(creature_id: int, db: Session = Depends(get_db)):
-    return creature_service.get_creature_by_id(db, creature_id)
+    logger.info("Fetching creature with ID: %s", creature_id)
+    creature = creature_service.get_creature_by_id(db, creature_id)
+
+    if not creature:
+        logger.warning("Creature with ID %s was not found", creature_id)
+
+        raise HTTPException(status_code=404, detail="Creature not found")
+
+    logger.info("Successfully retrieved creature with ID: %s", creature_id)
+
+    return creature
 
 
 @router.post("/", response_model=CreatureResponse, status_code=201)
@@ -52,3 +67,6 @@ def patch_creature(
 @router.delete("/{creature_id}", status_code=204)
 def delete_creature(creature_id: int, db: Session = Depends(get_db)):
     creature_service.delete_creature(db, creature_id)
+
+
+##
