@@ -1,38 +1,38 @@
 from src.schema.creature import CreatureResponse, CreatureCreate
 from src.fake.creature import _creatures
-from fastapi import HTTPException
+from sqlalchemy.orm import Session
+from src.model.creature import Creature
 
 
 def get_all() -> list[CreatureResponse]:
     return _creatures
 
 
-def get_one(id: int) -> CreatureResponse:
-    for _creature in _creatures:
-        if _creature.id == id:
-            return _creature
-
-    raise HTTPException(status_code=404, detail="Creature not found")
+def get_all_creatures(db: Session):
+    return db.query(Creature).all()
 
 
-def get_one_by_name(name: str) -> CreatureResponse:
-    for _creature in _creatures:
-        if _creature.name.lower() == name.lower():
-            return _creature
-
-    raise HTTPException(status_code=404, detail="Creature not found")
+def get_creature_by_id(db: Session, creature_id: int):
+    return db.query(Creature).filter(Creature.id == creature_id).first()
 
 
-# The following are nonfunctional for now,
-# so they just act like they work, without modifying
-# the actual fake _creatures list:
-def create(creature: CreatureCreate) -> CreatureCreate:
-    """Add a creature"""
-    return creature
+def create_creature(db: Session, creature: CreatureCreate):
+    db_creature = Creature(**creature.model_dump())
+
+    db.add(db_creature)
+    db.commit()
+    db.refresh(db_creature)
+
+    return db_creature
 
 
-def modify(creature: CreatureCreate) -> CreatureCreate:
-    """Partially modify a creature"""
+def delete_creature(db: Session, creature_id: int):
+    creature = get_creature_by_id(db, creature_id)
+
+    if creature:
+        db.delete(creature)
+        db.commit()
+
     return creature
 
 

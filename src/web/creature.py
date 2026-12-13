@@ -1,6 +1,8 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException, Depends
 from src.schema.creature import CreatureResponse, CreatureCreate
-import src.service.creature as service
+from src.database.connection import get_db
+from sqlalchemy.orm import Session
+import src.service.creature as creature_service
 
 
 router = APIRouter(prefix="/creature", tags=["Creatures"])
@@ -11,37 +13,31 @@ def creature_top():
     return "Creature top here"
 
 
-@router.get("/")
-def get_all() -> list[CreatureResponse]:
-    return service.get_all()
+@router.get("/", response_model=list[CreatureResponse])
+def get_creatures(db: Session = Depends(get_db)):
+    return creature_service.get_all_creatures(db)
 
 
-@router.get("/id/{id}")
-def get_one(id: int) -> CreatureResponse:
-    return service.get_one(id)
+@router.get("/{creature_id}", response_model=CreatureResponse)
+def get_creature(creature_id: int, db: Session = Depends(get_db)):
+    creature = creature_service.get_creature_by_id(db, creature_id)
+
+    if not creature:
+        raise HTTPException(status_code=404, detail="Creature not found")
+
+    return creature
 
 
-@router.get("/name/{name}")
-def get_one_by_name(name: str) -> CreatureResponse:
-    return service.get_one_by_name(name)
+@router.post("/", response_model=CreatureResponse, status_code=201)
+def create_creature(creature: CreatureCreate, db: Session = Depends(get_db)):
+    return creature_service.create_creature(db, creature)
 
 
-# all the remaining endpoints do nothing yet:
-@router.post("/")
-def create(creature: CreatureCreate) -> CreatureCreate:
-    return service.create(creature)
+@router.delete("/{creature_id}")
+def delete_creature(creature_id: int, db: Session = Depends(get_db)):
+    creature = creature_service.delete_creature(db, creature_id)
 
+    if not creature:
+        raise HTTPException(status_code=404, detail="Creature not found")
 
-@router.patch("/")
-def modify(creature: CreatureCreate) -> CreatureCreate:
-    return service.modify(creature)
-
-
-@router.put("/")
-def replace(creature: CreatureCreate) -> CreatureCreate:
-    return service.replace(creature)
-
-
-@router.delete("/{name}")
-def delete(name: str):
-    return service.delete(name)
+    return {"message": "Creature deleted successfully"}
