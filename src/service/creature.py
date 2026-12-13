@@ -41,6 +41,38 @@ def replace(creature: CreatureCreate) -> CreatureCreate:
     return creature
 
 
+def update_creature(db: Session, creature_id: int, creature_data):
+    creature = get_creature_by_id(db, creature_id)
+
+    if not creature:
+        return None
+
+    for key, value in creature_data.model_dump().items():
+        setattr(creature, key, value)
+
+    db.commit()
+    db.refresh(creature)
+
+    return creature
+
+
+def patch_creature(db: Session, creature_id: int, creature_data):
+    creature = get_creature_by_id(db, creature_id)
+
+    if not creature:
+        return None
+
+    updates = creature_data.model_dump(exclude_unset=True)
+
+    for key, value in updates.items():
+        setattr(creature, key, value)
+
+    db.commit()
+    db.refresh(creature)
+
+    return creature
+
+
 def delete(name: str):
     """Delete a creature; return None if it existed"""
     return None

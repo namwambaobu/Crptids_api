@@ -21,6 +21,38 @@ def create_explorer(db: Session, explorer: ExplorerCreate):
     return db_explorer
 
 
+def update_explorer(db: Session, explorer_id: int, explorer_data):
+    explorer = get_explorer_by_id(db, explorer_id)
+
+    if not explorer:
+        return None
+
+    for key, value in explorer_data.model_dump().items():
+        setattr(explorer, key, value)
+
+    db.commit()
+    db.refresh(explorer)
+
+    return explorer
+
+
+def patch_explorer(db: Session, explorer_id: int, explorer_data):
+    explorer = get_explorer_by_id(db, explorer_id)
+
+    if not explorer:
+        return None
+
+    updates = explorer_data.model_dump(exclude_unset=True)
+
+    for key, value in updates.items():
+        setattr(explorer, key, value)
+
+    db.commit()
+    db.refresh(explorer)
+
+    return explorer
+
+
 def delete_explorer(db: Session, explorer_id: int):
     explorer = get_explorer_by_id(db, explorer_id)
 
