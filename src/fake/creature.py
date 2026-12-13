@@ -1,8 +1,8 @@
-from src.model.creature import Creature
+from src.schema.creature import CreatureResponse
 
 
 _creatures = [
-    Creature(
+    CreatureResponse(
         id=1,
         name="Yeti",
         aka="Abominable Snowman",
@@ -10,7 +10,7 @@ _creatures = [
         area="Himalayas",
         description="Hirsute Himalayan",
     ),
-    Creature(
+    CreatureResponse(
         id=2,
         name="Bigfoot",
         aka="Sasquatch",
@@ -18,7 +18,7 @@ _creatures = [
         area="*",
         description="Yeti's Cousin Eddie",
     ),
-    Creature(
+    CreatureResponse(
         id=3,
         name="Loch Ness Monster",
         aka="Nessie",
@@ -26,7 +26,7 @@ _creatures = [
         area="Loch Ness",
         description="Elusive Scottish swimmer",
     ),
-    Creature(
+    CreatureResponse(
         id=4,
         name="Chupacabra",
         aka="Goat Sucker",
@@ -34,7 +34,7 @@ _creatures = [
         area="Puerto Rico",
         description="Livestock's worst nightmare",
     ),
-    Creature(
+    CreatureResponse(
         id=5,
         name="Mothman",
         aka="Winged Harbinger",
@@ -42,7 +42,7 @@ _creatures = [
         area="West Virginia",
         description="Red-eyed nocturnal stalker",
     ),
-    Creature(
+    CreatureResponse(
         id=6,
         name="Kraken",
         aka="Sea Monster",
@@ -50,7 +50,7 @@ _creatures = [
         area="North Atlantic",
         description="Tentacled terror of the deep",
     ),
-    Creature(
+    CreatureResponse(
         id=7,
         name="Jersey Devil",
         aka="Leeds Devil",
@@ -58,7 +58,7 @@ _creatures = [
         area="New Jersey",
         description="Horns, hooves, and bad manners",
     ),
-    Creature(
+    CreatureResponse(
         id=8,
         name="Bunyip",
         aka="Swamp Beast",
@@ -66,7 +66,7 @@ _creatures = [
         area="Australian Billabongs",
         description="Mysterious waterhole dweller",
     ),
-    Creature(
+    CreatureResponse(
         id=9,
         name="Mokele-Mbembe",
         aka="Living Dinosaur",
@@ -74,7 +74,7 @@ _creatures = [
         area="Congo Basin",
         description="Long-necked river phantom",
     ),
-    Creature(
+    CreatureResponse(
         id=10,
         name="Thunderbird",
         aka="Storm Bringer",
@@ -82,7 +82,7 @@ _creatures = [
         area="Great Plains",
         description="Enormous bird that commands storms",
     ),
-    Creature(
+    CreatureResponse(
         id=11,
         name="Kappa",
         aka="River Imp",
@@ -90,7 +90,7 @@ _creatures = [
         area="Japanese Rivers",
         description="Water-loving cucumber enthusiast",
     ),
-    Creature(
+    CreatureResponse(
         id=12,
         name="Selkie",
         aka="Seal Folk",
@@ -98,7 +98,7 @@ _creatures = [
         area="North Atlantic Coast",
         description="Shape-shifting seal wanderer",
     ),
-    Creature(
+    CreatureResponse(
         id=13,
         name="Wendigo",
         aka="Winter Hunger",
@@ -106,7 +106,7 @@ _creatures = [
         area="Northern Forests",
         description="Whispering spirit of the frozen woods",
     ),
-    Creature(
+    CreatureResponse(
         id=14,
         name="Yowie",
         aka="Australian Bigfoot",
@@ -114,7 +114,7 @@ _creatures = [
         area="Australian Outback",
         description="Shaggy bushland wanderer",
     ),
-    Creature(
+    CreatureResponse(
         id=15,
         name="Nandi Bear",
         aka="Chemosit",
@@ -122,7 +122,7 @@ _creatures = [
         area="Western Kenya",
         description="Ferocious mystery of the highlands",
     ),
-    Creature(
+    CreatureResponse(
         id=16,
         name="Tatzelwurm",
         aka="Alpine Dragon",
@@ -130,7 +130,7 @@ _creatures = [
         area="Swiss Alps",
         description="Short-legged mountain menace",
     ),
-    Creature(
+    CreatureResponse(
         id=17,
         name="Ahool",
         aka="Giant Bat",
@@ -138,7 +138,7 @@ _creatures = [
         area="Java Rainforests",
         description="Mysterious oversized flying mammal",
     ),
-    Creature(
+    CreatureResponse(
         id=18,
         name="Mapinguari",
         aka="Amazonian Giant",
@@ -146,15 +146,15 @@ _creatures = [
         area="Amazon Rainforest",
         description="One-eyed guardian of the jungle",
     ),
-    Creature(
+    CreatureResponse(
         id=19,
         name="Dover Demon",
         aka="Dover Alien",
         country="US",
         area="Massachusetts",
-        description="Large-headed creature with glowing eyes",
+        description="Large-headed CreatureResponse with glowing eyes",
     ),
-    Creature(
+    CreatureResponse(
         id=20,
         name="Fresno Nightcrawler",
         aka="Walking Pants",
