@@ -1,8 +1,8 @@
 from fastapi import APIRouter
-from src.model.explorer import Explorer
+from src.schema.explorer import ExplorerResponse, ExplorerCreate
 import src.service.explorer as service
 
-router = APIRouter(prefix="/explorer")
+router = APIRouter(prefix="/explorer", tags=["Explorer"])
 
 
 @router.get("/top")
@@ -11,33 +11,33 @@ def explorer_top():
 
 
 @router.get("/")
-def get_all() -> list[Explorer]:
+def get_all() -> list[ExplorerResponse]:
     return service.get_all()
 
 
 @router.get("/id/{id}")
-def get_one(id: int) -> Explorer:
+def get_one(id: int) -> ExplorerResponse:
     return service.get_one(id)
 
 
 @router.get("/name/{name}")
-def get_one_by_name(name: str) -> Explorer:
+def get_one_by_name(name: str) -> ExplorerResponse:
     return service.get_one_by_name(name)
 
 
 # all the remaining endpoints do nothing yet:
 @router.post("/")
-def create(explorer: Explorer) -> Explorer:
+def create(explorer: ExplorerCreate) -> ExplorerCreate:
     return service.create(explorer)
 
 
 @router.patch("/")
-def modify(explorer: Explorer) -> Explorer:
+def modify(explorer: ExplorerCreate) -> ExplorerCreate:
     return service.modify(explorer)
 
 
 @router.put("/")
-def replace(explorer: Explorer) -> Explorer:
+def replace(explorer: ExplorerCreate) -> ExplorerCreate:
     return service.replace(explorer)
 
 

@@ -1,13 +1,13 @@
-from src.model.explorer import Explorer
+from src.schema.explorer import ExplorerResponse, ExplorerCreate
 from src.fake.explorer import _explorers
 from fastapi import HTTPException
 
 
-def get_all() -> list[Explorer]:
+def get_all() -> list[ExplorerResponse]:
     return _explorers
 
 
-def get_one(id: int) -> Explorer:
+def get_one(id: int) -> ExplorerResponse:
     for explorer in _explorers:
         if explorer.id == id:
             return explorer
@@ -15,7 +15,7 @@ def get_one(id: int) -> Explorer:
     raise HTTPException(status_code=404, detail="Explorer not found")
 
 
-def get_one_by_name(name: str) -> Explorer:
+def get_one_by_name(name: str) -> ExplorerResponse:
     for _explorer in _explorers:
         if _explorer.name.lower() == name.lower():
             return _explorer
@@ -26,17 +26,17 @@ def get_one_by_name(name: str) -> Explorer:
 # The following are nonfunctional for now,
 # so they just act like they work, without modifying
 # the actual fake _explorers list:
-def create(explorer: Explorer) -> Explorer:
+def create(explorer: ExplorerCreate) -> ExplorerCreate:
     """Add an explorer"""
     return explorer
 
 
-def modify(explorer: Explorer) -> Explorer:
+def modify(explorer: ExplorerCreate) -> ExplorerCreate:
     """Partially modify an explorer"""
     return explorer
 
 
-def replace(explorer: Explorer) -> Explorer:
+def replace(explorer: ExplorerCreate) -> ExplorerCreate:
     """Completely replace an explorer"""
     return explorer
 
