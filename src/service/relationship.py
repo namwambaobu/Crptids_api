@@ -3,16 +3,31 @@ from sqlalchemy.orm import Session
 from src.model.creature import Creature
 from src.model.explorer import Explorer
 
+from src.exceptions import (
+    CreatureNotFoundError,
+    ExplorerNotFoundError,
+    RelationshipAlreadyExistsError,
+    RelationshipNotFoundError,
+)
+
 
 def assign_explorer(db: Session, creature_id: int, explorer_id: int):
     creature = db.get(Creature, creature_id)
+
+    if not creature:
+        raise CreatureNotFoundError(f"Creature with ID {creature_id} not found")
+
     explorer = db.get(Explorer, explorer_id)
 
-    if not creature or not explorer:
-        return None
+    if not explorer:
+        raise ExplorerNotFoundError(f"Explorer with ID {explorer_id} not found")
 
-    if explorer not in creature.explorers:
-        creature.explorers.append(explorer)
+    if explorer in creature.explorers:
+        raise RelationshipAlreadyExistsError(
+            "Explorer is already assigned to this creature"
+        )
+
+    creature.explorers.append(explorer)
 
     db.commit()
     db.refresh(creature)
@@ -22,13 +37,19 @@ def assign_explorer(db: Session, creature_id: int, explorer_id: int):
 
 def remove_explorer(db: Session, creature_id: int, explorer_id: int):
     creature = db.get(Creature, creature_id)
+
+    if not creature:
+        raise CreatureNotFoundError(f"Creature with ID {creature_id} not found")
+
     explorer = db.get(Explorer, explorer_id)
 
-    if not creature or not explorer:
-        return None
+    if not explorer:
+        raise ExplorerNotFoundError(f"Explorer with ID {explorer_id} not found")
 
     if explorer not in creature.explorers:
-        return False
+        raise RelationshipNotFoundError(
+            "Relationship between creature and explorer does not exist"
+        )
 
     creature.explorers.remove(explorer)
 

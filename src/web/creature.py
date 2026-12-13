@@ -1,12 +1,14 @@
-from fastapi import APIRouter, HTTPException, Depends
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+
 from src.schema.creature import (
     CreatureResponse,
     CreatureCreate,
     CreaturePatch,
     CreatureUpdate,
 )
+
 from src.database.connection import get_db
-from sqlalchemy.orm import Session
 import src.service.creature as creature_service
 
 
@@ -25,12 +27,7 @@ def get_creatures(db: Session = Depends(get_db)):
 
 @router.get("/{creature_id}", response_model=CreatureResponse)
 def get_creature(creature_id: int, db: Session = Depends(get_db)):
-    creature = creature_service.get_creature_by_id(db, creature_id)
-
-    if not creature:
-        raise HTTPException(status_code=404, detail="Creature not found")
-
-    return creature
+    return creature_service.get_creature_by_id(db, creature_id)
 
 
 @router.post("/", response_model=CreatureResponse, status_code=201)
@@ -42,31 +39,16 @@ def create_creature(creature: CreatureCreate, db: Session = Depends(get_db)):
 def update_creature(
     creature_id: int, creature: CreatureUpdate, db: Session = Depends(get_db)
 ):
-    updated_creature = creature_service.update_creature(db, creature_id, creature)
-
-    if not updated_creature:
-        raise HTTPException(status_code=404, detail="Creature not found")
-
-    return updated_creature
+    return creature_service.update_creature(db, creature_id, creature)
 
 
 @router.patch("/{creature_id}", response_model=CreatureResponse)
 def patch_creature(
     creature_id: int, creature: CreaturePatch, db: Session = Depends(get_db)
 ):
-    updated_creature = creature_service.patch_creature(db, creature_id, creature)
-
-    if not updated_creature:
-        raise HTTPException(status_code=404, detail="Creature not found")
-
-    return updated_creature
+    return creature_service.patch_creature(db, creature_id, creature)
 
 
-@router.delete("/{creature_id}")
+@router.delete("/{creature_id}", status_code=204)
 def delete_creature(creature_id: int, db: Session = Depends(get_db)):
-    creature = creature_service.delete_creature(db, creature_id)
-
-    if not creature:
-        raise HTTPException(status_code=404, detail="Creature not found")
-
-    return {"message": "Creature deleted successfully"}
+    creature_service.delete_creature(db, creature_id)

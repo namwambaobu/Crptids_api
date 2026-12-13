@@ -10,7 +10,12 @@ def get_all_creatures(db: Session):
 
 
 def get_creature_by_id(db: Session, creature_id: int):
-    return db.query(Creature).filter(Creature.id == creature_id).first()
+    creature = db.query(Creature).filter(Creature.id == creature_id).first()
+
+    if not creature:
+        raise CreatureNotFoundError(f"Creature with ID {creature_id} not found")
+
+    return creature
 
 
 def create_creature(db: Session, creature: CreatureCreate):
@@ -39,9 +44,6 @@ def delete_creature(db: Session, creature_id: int):
 
 def update_creature(db: Session, creature_id: int, creature_data):
     creature = get_creature_by_id(db, creature_id)
-
-    if not creature:
-        raise CreatureNotFoundError(f"Creature with ID {creature_id} not found")
 
     for key, value in creature_data.model_dump().items():
         setattr(creature, key, value)
