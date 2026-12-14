@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 
 from src.database.connection import Base, engine
-
+from src.logging_config import setup_logging
 # Import models so SQLAlchemy registers the tables
 
 # Import routers
@@ -24,7 +24,7 @@ from src.handlers.exception_handlers import (
 
 # Create database tables
 Base.metadata.create_all(bind=engine)
-
+setup_logging()
 
 # Initialize FastAPI
 app = FastAPI(

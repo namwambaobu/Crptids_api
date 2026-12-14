@@ -47,7 +47,14 @@ def get_creature(creature_id: int, db: Session = Depends(get_db)):
 
 @router.post("/", response_model=CreatureResponse, status_code=201)
 def create_creature(creature: CreatureCreate, db: Session = Depends(get_db)):
-    return creature_service.create_creature(db, creature)
+
+    logger.info("Creating creature: %s", creature.name)
+
+    new_creature = creature_service.create_creature(db, creature)
+
+    logger.info("Creature created successfully. ID: %s", new_creature.id)
+
+    return new_creature
 
 
 @router.put("/{creature_id}", response_model=CreatureResponse)
